@@ -153,7 +153,10 @@ class Database:
     def __init__(self, url: str, *, echo: bool = False) -> None:
         self.url: URL = make_url(url)
         self._prepare_sqlite_path()
-        self.engine: AsyncEngine = create_async_engine(self.url, echo=echo, pool_pre_ping=True)
+        connect_args = {"timeout": 30} if self.url.get_backend_name() == "sqlite" else {}
+        self.engine: AsyncEngine = create_async_engine(
+            self.url, echo=echo, pool_pre_ping=True, connect_args=connect_args
+        )
         if self.url.get_backend_name() == "sqlite":
             event.listen(self.engine.sync_engine, "connect", _sqlite_pragmas)
         self.sessions: async_sessionmaker[AsyncSession] = async_sessionmaker(self.engine, expire_on_commit=False)

@@ -296,10 +296,9 @@ class FundingStrategy(Strategy):
             return None
 
         books = [long.book, short.book]
-        fund_ts = short.funding.recv_ts_ns if short.funding else now
-        if long.funding is not None:
-            fund_ts = min(fund_ts, long.funding.recv_ts_ns)
-        data_ts = min(min(b.recv_ts_ns for b in books), fund_ts)
+        # Funding rates update slowly and their age is bounded by max_funding_age_s,
+        # so the opportunity's data age is the age of the books it trades on.
+        data_ts = min(b.recv_ts_ns for b in books)
         mode = "perp_perp" if long_is_perp else "spot_perp"
         return Opportunity(
             id="",

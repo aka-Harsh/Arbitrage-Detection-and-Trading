@@ -40,6 +40,7 @@ venues:
   gateio:
     fees: { maker: "0.002", taker: "0.002" }
   mexc:
+    freshness_ms: 10000   # REST polled
     fees: { maker: "0", taker: "0.0005" }
   cryptocom:
     fees: { maker: "0.0025", taker: "0.005" }
@@ -62,6 +63,7 @@ venues:
     fees: { maker: "0", taker: "0.0005" }
   hyperliquid:
     kinds: [perpetual]
+    freshness_ms: 20000   # l2Book is pushed only when it changes
     quotes: [USD, USDC]
     fees: { maker: "0.00015", taker: "0.00045" }
 

@@ -15,6 +15,9 @@ from collections.abc import Mapping
 from arbiter.config.schema import AppConfig, LatencyModelConfig
 from arbiter.contracts import VenueHealth
 
+MAX_MEASURED_MS = 2_000.0
+"""Cap on measured feed latency added to a simulated order."""
+
 
 class LatencyModel:
     """Per-venue latency sampler.
@@ -53,6 +56,8 @@ class LatencyModel:
         if not cfg.use_measured or self._health is None:
             return 0.0
         measured = self._health.latency_ms(venue)
+        if measured is not None and math.isfinite(measured):
+            measured = min(measured, MAX_MEASURED_MS)
         if measured is None or not math.isfinite(measured) or measured < 0:
             return 0.0
         return measured

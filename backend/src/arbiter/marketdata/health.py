@@ -43,6 +43,9 @@ _ACTIVE_STATES = frozenset({VenueState.HEALTHY, VenueState.DEGRADED})
 _DOWN_STATES = frozenset({VenueState.DISCONNECTED, VenueState.FAILED})
 
 
+MAX_LATENCY_SAMPLE_MS = 5_000.0
+
+
 @dataclass
 class _Venue:
     state: VenueState = VenueState.STARTING
@@ -159,7 +162,12 @@ class HealthMonitor:
         self._touch(venue, book.recv_ts_ns)
         venue.last_recv[book.symbol] = book.recv_ts_ns
         if book.exchange_ts_ns is not None:
-            venue.latencies.append(max(0, book.recv_ts_ns - book.exchange_ts_ns) / NS_PER_MS)
+            # Some venues stamp books with the time a level last changed (Kraken,
+            # KuCoin) or a reference date (ECB rates), not the send time. Such
+            # values are not feed latency, so samples outside 0-5 s are ignored.
+            latency_ms = (book.recv_ts_ns - book.exchange_ts_ns) / NS_PER_MS
+            if 0 <= latency_ms <= MAX_LATENCY_SAMPLE_MS:
+                venue.latencies.append(latency_ms)
         if book.seq is not None:
             # Venue sequence numbers are rarely contiguous and the bus conflates
             # book updates, so a jump is normal. Connectors own gap detection and

@@ -161,7 +161,10 @@ def _outcome_ask(instrument: Instrument, probability: Decimal) -> Decimal | None
 def _closes_tag(close_time: object) -> str | None:
     if not isinstance(close_time, int | float) or isinstance(close_time, bool):
         return None
-    closes = datetime.fromtimestamp(close_time / 1000, tz=UTC)
+    try:
+        closes = datetime.fromtimestamp(close_time / 1000, tz=UTC)
+    except (OverflowError, OSError, ValueError):
+        return None
     return f"closes:{closes.strftime('%Y-%m-%dT%H:%M:%SZ')}"
 
 
