@@ -1,0 +1,256 @@
+{
+ "retCode": 0,
+ "retMsg": "OK",
+ "result": {
+  "category": "linear",
+  "list": [
+   {
+    "symbol": "BTCUSDT",
+    "contractType": "LinearPerpetual",
+    "status": "Trading",
+    "baseCoin": "BTC",
+    "quoteCoin": "USDT",
+    "launchTime": "1584230400000",
+    "deliveryTime": "0",
+    "deliveryFeeRate": "",
+    "priceScale": "2",
+    "leverageFilter": {
+     "minLeverage": "1",
+     "maxLeverage": "150.00",
+     "leverageStep": "0.01"
+    },
+    "priceFilter": {
+     "minPrice": "0.10",
+     "maxPrice": "1999999.80",
+     "tickSize": "0.10"
+    },
+    "lotSizeFilter": {
+     "maxOrderQty": "1500.000",
+     "minOrderQty": "0.001",
+     "qtyStep": "0.001",
+     "postOnlyMaxOrderQty": "1500.000",
+     "maxMktOrderQty": "150.000",
+     "minNotionalValue": "5"
+    },
+    "unifiedMarginTrade": true,
+    "fundingInterval": 480,
+    "settleCoin": "USDT",
+    "copyTrading": "both",
+    "upperFundingRate": "0.00333",
+    "lowerFundingRate": "-0.00333",
+    "isPreListing": false,
+    "preListingInfo": null,
+    "riskParameters": {
+     "priceLimitRatioX": "0.01",
+     "priceLimitRatioY": "0.02"
+    },
+    "displayName": "BTCUSDT",
+    "symbolType": "",
+    "forbidUplWithdrawal": false,
+    "symbolId": 5,
+    "fullName": "Bitcoin",
+    "marketRegion": "",
+    "underlyingTicker": "",
+    "tags": []
+   },
+   {
+    "symbol": "BTCUSDT-04DEC26",
+    "contractType": "LinearFutures",
+    "status": "Trading",
+    "baseCoin": "BTC",
+    "quoteCoin": "USDT",
+    "launchTime": "1794556800000",
+    "deliveryTime": "1796371200000",
+    "deliveryFeeRate": "0",
+    "priceScale": "1",
+    "leverageFilter": {
+     "minLeverage": "1",
+     "maxLeverage": "50.00",
+     "leverageStep": "0.01"
+    },
+    "priceFilter": {
+     "minPrice": "0.1",
+     "maxPrice": "1999999.8",
+     "tickSize": "0.1"
+    },
+    "lotSizeFilter": {
+     "maxOrderQty": "10.000",
+     "minOrderQty": "0.001",
+     "qtyStep": "0.001",
+     "postOnlyMaxOrderQty": "10.000",
+     "maxMktOrderQty": "10.000",
+     "minNotionalValue": "5"
+    },
+    "unifiedMarginTrade": true,
+    "fundingInterval": 0,
+    "settleCoin": "USDT",
+    "copyTrading": "none",
+    "upperFundingRate": "0",
+    "lowerFundingRate": "0",
+    "isPreListing": false,
+    "preListingInfo": null,
+    "riskParameters": {
+     "priceLimitRatioX": "0.05",
+     "priceLimitRatioY": "0.1"
+    },
+    "displayName": "BTCUSDT-04DEC26",
+    "symbolType": "",
+    "forbidUplWithdrawal": false,
+    "symbolId": 1555,
+    "fullName": "Bitcoin",
+    "marketRegion": "",
+    "underlyingTicker": "",
+    "tags": []
+   },
+   {
+    "symbol": "BTCUSDT-11DEC26",
+    "contractType": "LinearFutures",
+    "status": "Trading",
+    "baseCoin": "BTC",
+    "quoteCoin": "USDT",
+    "launchTime": "1795161600000",
+    "deliveryTime": "1796976000000",
+    "deliveryFeeRate": "0",
+    "priceScale": "1",
+    "leverageFilter": {
+     "minLeverage": "1",
+     "maxLeverage": "50.00",
+     "leverageStep": "0.01"
+    },
+    "priceFilter": {
+     "minPrice": "0.1",
+     "maxPrice": "1999999.8",
+     "tickSize": "0.1"
+    },
+    "lotSizeFilter": {
+     "maxOrderQty": "10.000",
+     "minOrderQty": "0.001",
+     "qtyStep": "0.001",
+     "postOnlyMaxOrderQty": "10.000",
+     "maxMktOrderQty": "10.000",
+     "minNotionalValue": "5"
+    },
+    "unifiedMarginTrade": true,
+    "fundingInterval": 0,
+    "settleCoin": "USDT",
+    "copyTrading": "none",
+    "upperFundingRate": "0",
+    "lowerFundingRate": "0",
+    "isPreListing": false,
+    "preListingInfo": null,
+    "riskParameters": {
+     "priceLimitRatioX": "0.05",
+     "priceLimitRatioY": "0.1"
+    },
+    "displayName": "BTCUSDT-11DEC26",
+    "symbolType": "",
+    "forbidUplWithdrawal": false,
+    "symbolId": 1563,
+    "fullName": "Bitcoin",
+    "marketRegion": "",
+    "underlyingTicker": "",
+    "tags": []
+   },
+   {
+    "symbol": "BTCUSDT-18DEC26",
+    "contractType": "LinearFutures",
+    "status": "Trading",
+    "baseCoin": "BTC",
+    "quoteCoin": "USDT",
+    "launchTime": "1795766400000",
+    "deliveryTime": "1797580800000",
+    "deliveryFeeRate": "0",
+    "priceScale": "1",
+    "leverageFilter": {
+     "minLeverage": "1",
+     "maxLeverage": "50.00",
+     "leverageStep": "0.01"
+    },
+    "priceFilter": {
+     "minPrice": "0.1",
+     "maxPrice": "1999999.8",
+     "tickSize": "0.1"
+    },
+    "lotSizeFilter": {
+     "maxOrderQty": "10.000",
+     "minOrderQty": "0.001",
+     "qtyStep": "0.001",
+     "postOnlyMaxOrderQty": "10.000",
+     "maxMktOrderQty": "10.000",
+     "minNotionalValue": "5"
+    },
+    "unifiedMarginTrade": true,
+    "fundingInterval": 0,
+    "settleCoin": "USDT",
+    "copyTrading": "none",
+    "upperFundingRate": "0",
+    "lowerFundingRate": "0",
+    "isPreListing": false,
+    "preListingInfo": null,
+    "riskParameters": {
+     "priceLimitRatioX": "0.05",
+     "priceLimitRatioY": "0.1"
+    },
+    "displayName": "BTCUSDT-18DEC26",
+    "symbolType": "",
+    "forbidUplWithdrawal": false,
+    "symbolId": 1571,
+    "fullName": "Bitcoin",
+    "marketRegion": "",
+    "underlyingTicker": "",
+    "tags": []
+   },
+   {
+    "symbol": "BTCUSDT-24SEP27",
+    "contractType": "LinearFutures",
+    "status": "Trading",
+    "baseCoin": "BTC",
+    "quoteCoin": "USDT",
+    "launchTime": "1791532800000",
+    "deliveryTime": "1821772800000",
+    "deliveryFeeRate": "0",
+    "priceScale": "1",
+    "leverageFilter": {
+     "minLeverage": "1",
+     "maxLeverage": "50.00",
+     "leverageStep": "0.01"
+    },
+    "priceFilter": {
+     "minPrice": "0.1",
+     "maxPrice": "1999999.8",
+     "tickSize": "0.1"
+    },
+    "lotSizeFilter": {
+     "maxOrderQty": "10.000",
+     "minOrderQty": "0.001",
+     "qtyStep": "0.001",
+     "postOnlyMaxOrderQty": "10.000",
+     "maxMktOrderQty": "10.000",
+     "minNotionalValue": "5"
+    },
+    "unifiedMarginTrade": true,
+    "fundingInterval": 0,
+    "settleCoin": "USDT",
+    "copyTrading": "none",
+    "upperFundingRate": "0",
+    "lowerFundingRate": "0",
+    "isPreListing": false,
+    "preListingInfo": null,
+    "riskParameters": {
+     "priceLimitRatioX": "0.05",
+     "priceLimitRatioY": "0.1"
+    },
+    "displayName": "BTCUSDT-24SEP27",
+    "symbolType": "",
+    "forbidUplWithdrawal": false,
+    "symbolId": 1515,
+    "fullName": "Bitcoin",
+    "marketRegion": "",
+    "underlyingTicker": "",
+    "tags": []
+   }
+  ]
+ },
+ "retExtInfo": {},
+ "time": 1796188273731
+}
