@@ -1,0 +1,74 @@
+[
+ {
+  "topic": "tickers.BTCUSDT",
+  "type": "snapshot",
+  "data": {
+   "symbol": "BTCUSDT",
+   "tickDirection": "ZeroPlusTick",
+   "price24hPcnt": "-0.00829",
+   "lastPrice": "60097.60",
+   "prevPrice24h": "60600.00",
+   "highPrice24h": "61490.90",
+   "lowPrice24h": "59474.60",
+   "prevPrice1h": "59972.00",
+   "markPrice": "60097.75",
+   "indexPrice": "60125.37",
+   "openInterest": "70800.099",
+   "openInterestValue": "4254926649.68",
+   "turnover24h": "5166395175.6906",
+   "volume24h": "85303.6490",
+   "fundingIntervalHour": "8",
+   "fundingCap": "0.00333",
+   "singleOpenInterest": "35400.05",
+   "singleOpenInterestValue": "2127463354.89",
+   "nextFundingTime": "1796198400000",
+   "fundingRate": "0.0000144",
+   "bid1Price": "60097.50",
+   "bid1Size": "6.706",
+   "ask1Price": "60097.60",
+   "ask1Size": "0.253",
+   "preOpenPrice": "",
+   "preQty": "",
+   "curPreListingPhase": ""
+  },
+  "cs": 859627530230,
+  "ts": 1796188535459
+ },
+ {
+  "topic": "tickers.BTCUSDT",
+  "type": "delta",
+  "data": {
+   "symbol": "BTCUSDT",
+   "bid1Price": "60097.50",
+   "bid1Size": "6.708"
+  },
+  "cs": 859627530778,
+  "ts": 1796188535559
+ },
+ {
+  "topic": "tickers.BTCUSDT",
+  "type": "delta",
+  "data": {
+   "symbol": "BTCUSDT",
+   "turnover24h": "5166395235.7882",
+   "volume24h": "85303.6500",
+   "bid1Price": "60097.50",
+   "bid1Size": "8.261",
+   "ask1Price": "60097.60",
+   "ask1Size": "0.252"
+  },
+  "cs": 859627532581,
+  "ts": 1796188535659
+ },
+ {
+  "topic": "tickers.BTCUSDT",
+  "type": "delta",
+  "data": {
+   "symbol": "BTCUSDT",
+   "bid1Price": "60097.50",
+   "bid1Size": "8.280"
+  },
+  "cs": 859627533435,
+  "ts": 1796188535759
+ }
+]

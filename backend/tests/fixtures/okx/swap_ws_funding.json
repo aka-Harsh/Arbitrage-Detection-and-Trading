@@ -1,0 +1,65 @@
+[
+ {
+  "event": "notice",
+  "msg": "WebSocket port 8443 will be retired soon. Please migrate to port 443.",
+  "code": "64010",
+  "connId": "3b4c996e"
+ },
+ {
+  "event": "subscribe",
+  "arg": {
+   "channel": "funding-rate",
+   "instId": "BTC-USDT-SWAP"
+  },
+  "connId": "3b4c996e"
+ },
+ {
+  "event": "subscribe",
+  "arg": {
+   "channel": "mark-price",
+   "instId": "BTC-USDT-SWAP"
+  },
+  "connId": "3b4c996e"
+ },
+ {
+  "arg": {
+   "channel": "mark-price",
+   "instId": "BTC-USDT-SWAP"
+  },
+  "data": [
+   {
+    "instId": "BTC-USDT-SWAP",
+    "instType": "SWAP",
+    "markPx": "60102.2",
+    "ts": "1796188295076"
+   }
+  ]
+ },
+ {
+  "arg": {
+   "channel": "funding-rate",
+   "instId": "BTC-USDT-SWAP"
+  },
+  "data": [
+   {
+    "formulaType": "withRate",
+    "fundingRate": "0.0000526304304152",
+    "fundingTime": "1796198400000",
+    "impactValue": "20000.0000000000000000",
+    "instId": "BTC-USDT-SWAP",
+    "instType": "SWAP",
+    "interestRate": "0.0001000000000000",
+    "maxFundingRate": "0.00375",
+    "method": "current_period",
+    "minFundingRate": "-0.00375",
+    "nextFundingRate": "",
+    "nextFundingTime": "1796227200000",
+    "premium": "-0.0004207739246564",
+    "prevFundingTime": "1796169600000",
+    "settFundingRate": "0.0000838347577787",
+    "settState": "settled",
+    "ts": "1796188285725"
+   }
+  ]
+ }
+]
