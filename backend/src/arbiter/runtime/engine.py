@@ -35,7 +35,7 @@ from arbiter.strategies.tracker import OpportunityTracker
 log = structlog.get_logger(__name__)
 
 DecisionSink = Callable[[str, RiskDecision], Awaitable[None]]
-ExecutionObserver = Callable[[ExecutionReport], None]
+ExecutionObserver = Callable[[Opportunity, ExecutionReport], None]
 
 
 class TradingEngine:
@@ -207,7 +207,7 @@ class TradingEngine:
             self.tracker.on_execution(report)
             for observer in self.execution_observers:
                 try:
-                    observer(report)
+                    observer(opp, report)
                 except Exception:
                     log.exception("execution_observer_failed")
 

@@ -43,6 +43,7 @@ from arbiter.observability.metrics import MetricsService
 from arbiter.risk.engine import RiskManager
 from arbiter.runtime.adapters import MappingServiceAdapter, RepositoryAdapter
 from arbiter.runtime.engine import TradingEngine
+from arbiter.runtime.positions import PositionManager
 from arbiter.storage.db import Database
 from arbiter.storage.recorder import EventRecorder, RawRecorder
 from arbiter.storage.repository import EquityPoint, PersistenceService, Repository
@@ -163,6 +164,17 @@ class Application:
         self.raw_recorder = RawRecorder(self.clock, storage_cfg)
         self.metrics = MetricsService(self.bus)
 
+        self.positions = PositionManager(
+            config=cfg,
+            portfolio=self.portfolio,
+            books=self.books,
+            instruments=self.instruments,
+            execution=self.execution,
+            risk=self.risk,
+            clock=self.clock,
+            ids=self.ids,
+            venues=self.venue_names,
+        )
         self.engine = TradingEngine(
             bus=self.bus,
             clock=self.clock,
@@ -172,6 +184,7 @@ class Application:
             execution=self.execution,
             max_concurrent_executions=cfg.risk.max_concurrent_executions,
             decision_sink=self.repo.save_risk,
+            execution_observers=[self.positions.on_execution],
             trading_enabled=self.trading,
         )
         self.connectors: dict[str, VenueConnector] = {}
@@ -262,6 +275,15 @@ class Application:
             except Exception:
                 log.exception("mapping_loop_failed")
 
+    async def _funding_loop(self) -> None:
+        sub = self.bus.subscribe(Topic.FUNDING, "positions.funding")
+        while True:
+            update = await sub.get()
+            try:
+                self.positions.on_funding(update)
+            except Exception:
+                log.exception("funding_accrual_failed")
+
     async def _equity_loop(self, interval_s: float = 5.0) -> None:
         while True:
             await self.clock.sleep(interval_s)
@@ -319,6 +341,8 @@ class Application:
         self.engine.start()
         self._spawn(self._mapping_loop, "mapping")
         self._spawn(self._equity_loop, "equity")
+        self._spawn(self._funding_loop, "positions.funding")
+        self._spawn(self.positions.run, "positions")
         if self.api:
             api_cfg = self.config.api
             server_config = uvicorn.Config(
