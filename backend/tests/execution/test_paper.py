@@ -462,6 +462,17 @@ async def test_fee_model_error_rejects_leg_safely() -> None:
 
     report_ok = await h.run(opportunity(opp_id="before"))
     assert report_ok.status is ExecutionStatus.COMPLETED
+    original = h.fees.trade_fee
+
+    def broken_on_beta(instrument: Instrument, qty: Decimal, price: Decimal, role: LiquidityRole) -> Decimal:
+        if instrument.venue == "beta":
+            raise RuntimeError("boom")
+        return original(instrument, qty, price, role)
+
+    h.fees.trade_fee = broken_on_beta  # type: ignore[method-assign]
+    with pytest.raises(RuntimeError):
+        await h.run(opportunity(opp_id="second-leg"))  # leg 0 was already reserved: it must be released
+    h.assert_books_healthy()
     h.fees.trade_fee = broken  # type: ignore[method-assign]
     with pytest.raises(RuntimeError):
         await h.run(opportunity(opp_id="after"))  # the reservation estimate needs the fee: fails before trading

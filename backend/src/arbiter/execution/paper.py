@@ -4,7 +4,7 @@
 by simulating every leg of an opportunity against the order book as it looks
 *after* a simulated latency:
 
-1. Before anything is sent, every leg is sized (``qty Ã— scale`` rounded down to
+1. Before anything is sent, every leg is sized (``qty Ãƒâ€” scale`` rounded down to
    the lot size) and its funds are reserved: quote to buy, base (or outcome
    shares) to sell, margin for perpetuals. If any leg cannot be sized or
    funded, nothing is traded and the report is ``failed``.
@@ -251,7 +251,12 @@ class PaperExecutionEngine:
                 reservation_id=run.next_reservation_id("leg", index),
                 purpose="leg",
             )
-            reason = self._reserve(order, limit)
+            try:
+                reason = self._reserve(order, limit)
+            except Exception:
+                for reserved in orders:
+                    self._portfolio.release(reserved.reservation_id)
+                raise
             if reason is not None:
                 failure = (index, reason)
                 break
