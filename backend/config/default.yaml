@@ -181,15 +181,14 @@ execution:
   slippage_tolerance_bps: "10"
   random_reject_probability: 0.01
   seed: 42
+  # Given to every venue without an explicit starting_balances entry. Keep to
+  # assets the FX service can always price, or total equity cannot be valued.
   default_balances:
     USD: "10000"
     USDT: "10000"
     USDC: "10000"
-    EUR: "5000"
     BTC: "0.1"
     ETH: "2"
-    SOL: "40"
-    XRP: "4000"
 
 storage:
   data_dir: data

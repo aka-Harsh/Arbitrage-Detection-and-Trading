@@ -98,6 +98,12 @@ class Application:
     clock: Clock = field(default_factory=LiveClock)
 
     def __post_init__(self) -> None:
+        if self.venues is not None:
+            # Scope every service to the venues actually running.
+            selected = set(self.venues)
+            scoped = {name: v for name, v in self.config.venues.items() if name in selected}
+            scoped = {name: v.model_copy(update={"enabled": True}) for name, v in scoped.items()}
+            self.config = self.config.model_copy(update={"venues": scoped})
         cfg = self.config
         self.data_dir = resolve_data_dir(cfg)
         self.data_dir.mkdir(parents=True, exist_ok=True)
@@ -176,13 +182,12 @@ class Application:
     # -- construction helpers -------------------------------------------------
 
     def _select_venues(self) -> list[str]:
-        enabled = self.config.enabled_venues()
-        if self.venues is None:
-            return list(enabled)
-        unknown = [v for v in self.venues if v not in self.config.venues]
-        if unknown:
-            log.warning("venues_not_in_config", venues=unknown)
-        return [v for v in self.venues if v in self.config.venues]
+        enabled = list(self.config.enabled_venues())
+        if self.venues is not None:
+            unknown = [v for v in self.venues if v not in enabled]
+            if unknown:
+                log.warning("venues_not_in_config", venues=unknown)
+        return enabled
 
     def _build_strategies(self) -> list[Strategy]:
         cfg = self.config
@@ -320,7 +325,6 @@ class Application:
                 self.build_api(), host=api_cfg.host, port=api_cfg.port, log_level="warning", lifespan="on"
             )
             self._server = uvicorn.Server(server_config)
-            self._server.install_signal_handlers = lambda: None  # type: ignore[method-assign]
             self._spawn(self._server.serve, "api")
             log.info("api_listening", url=f"http://{api_cfg.host}:{api_cfg.port}")
         if self.mode == "live":

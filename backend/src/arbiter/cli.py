@@ -116,8 +116,16 @@ def demo(port: int | None = typer.Option(None, "--port", help="API port")) -> No
     """Run fully offline on two simulated venues with injected arbitrage."""
     overrides: dict[str, object] = {
         "venues": {
-            "sim_alpha": {"enabled": True, "fees": {"maker": "0.0005", "taker": "0.0005"}},
-            "sim_beta": {"enabled": True, "fees": {"maker": "0.0005", "taker": "0.0005"}},
+            "sim_alpha": {
+                "enabled": True,
+                "fees": {"maker": "0.0005", "taker": "0.0005"},
+                "options": {"dislocation_prob": 0.06},
+            },
+            "sim_beta": {
+                "enabled": True,
+                "fees": {"maker": "0.0005", "taker": "0.0005"},
+                "options": {"dislocation_prob": 0.06},
+            },
         },
         "risk": {"max_data_age_ms": 5000},
     }
