@@ -1,0 +1,15 @@
+{
+ "code": "200000",
+ "data": {
+  "token": "REDACTED",
+  "instanceServers": [
+   {
+    "endpoint": "wss://ws-api-spot.kucoin.com/",
+    "encrypt": true,
+    "protocol": "websocket",
+    "pingInterval": 18000,
+    "pingTimeout": 10000
+   }
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+[
+ {
+  "currency_pair": "ETH_BTC",
+  "last": "0.027845",
+  "lowest_ask": "0.027848",
+  "highest_bid": "0.027823",
+  "change_percentage": "-0.74",
+  "base_volume": "20.4837",
+  "quote_volume": "0.571795937",
+  "high_24h": "0.028121",
+  "low_24h": "0.027683"
+ },
+ {
+  "currency_pair": "BTC_USDT",
+  "last": "60147.8",
+  "lowest_ask": "60146.8",
+  "highest_bid": "60146.7",
+  "change_percentage": "-0.66",
+  "base_volume": "13649.339972",
+  "quote_volume": "826366904.3703008",
+  "high_24h": "61495.6",
+  "low_24h": "59522.2"
+ }
+]

@@ -1,0 +1,17 @@
+{
+ "code": "00000",
+ "msg": "success",
+ "requestTime": 1796188437927,
+ "data": [
+  {
+   "symbol": "BTCUSDT",
+   "quoteVolume": "232243303.766591",
+   "usdtVolume": "232243303.76659024"
+  },
+  {
+   "symbol": "ETHBTC",
+   "quoteVolume": "1.2041",
+   "usdtVolume": "72801.27952606752"
+  }
+ ]
+}
