@@ -1,12 +1,20 @@
 """OKX spot and USDT-margined swap connectors.
 
-Order books use the public ``books`` channel (400 levels, 100 ms). Every
-message carries a CRC32 ``checksum`` over the top 25 bid and ask levels,
-built from the *original price and size strings* in the order
-``bid1px:bid1sz:ask1px:ask1sz:...``. The connector keeps those strings next to
-its ``L2Book`` and verifies each update. A checksum mismatch, a break in the
-``prevSeqId``/``seqId`` chain or a crossed book stops publishing for the symbol
-and resubscribes its channel, which makes OKX send a new snapshot.
+Order books use the public ``books`` channel (400 levels, 100 ms). Integrity is
+enforced in two layers:
+
+* **Sequence chain** (always): ``prevSeqId`` of every update must equal the
+  ``seqId`` of the previous message. A break, or a maintenance reset (``seqId``
+  smaller than ``prevSeqId``), stops publishing for the symbol and resubscribes
+  its channel, which makes OKX send a fresh snapshot.
+* **CRC32 checksum** (when present): the checksum covers the top 25 bid and ask
+  levels, built from the original price and size strings as
+  ``bid1px:bid1sz:ask1px:ask1sz:...``. OKX has deprecated it on ``books`` and
+  now sends a constant ``0`` there (documented: "must no longer be used for
+  integrity verification"). The connector therefore verifies the checksum only
+  when it is non-zero, so it keeps working if OKX re-enables it, and treats
+  ``0`` as "not provided". The raw strings are kept next to the ``L2Book`` for
+  this purpose.
 
 Swaps also subscribe to ``funding-rate`` (rate, next settlement), ``mark-price``
 and ``index-tickers``. Swap book sizes are in contracts; ``Instrument.contract_size``
@@ -104,7 +112,9 @@ class OkxBook:
         elif action == "update":
             if not self.synced:
                 return BookResult.IGNORED
-            if int(entry["prevSeqId"]) != self.seq_id:
+            prev_seq_id = int(entry["prevSeqId"])
+            if prev_seq_id != self.seq_id or seq_id < prev_seq_id:
+                # Broken chain, or OKX reset its sequence after maintenance: take a fresh snapshot.
                 self.reset()
                 return BookResult.SEQUENCE_GAP
             self._load(entry)
@@ -115,8 +125,8 @@ class OkxBook:
         ts = entry.get("ts")
         self.book.exchange_ts_ns = int(ts) * NS_PER_MS if ts else None
         self._truncate()
-        expected = entry.get("checksum")
-        if expected is not None and int(expected) != self.checksum():
+        expected = int(entry.get("checksum") or 0)
+        if expected != 0 and expected != self.checksum():
             self.reset()
             return BookResult.CHECKSUM_MISMATCH
         if self.book.is_crossed():
