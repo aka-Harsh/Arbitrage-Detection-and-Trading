@@ -21,6 +21,8 @@ import structlog
 from websockets.asyncio.client import ClientConnection, connect
 from websockets.exceptions import ConnectionClosed, InvalidStatus, WebSocketException
 
+from arbiter.core.errors import BookIntegrityError
+
 log = structlog.get_logger(__name__)
 
 Message = str | bytes
@@ -155,6 +157,8 @@ class ResilientWebSocket:
                 attempt = -1
             except ConnectionClosed as exc:
                 reason = f"connection closed ({exc.rcvd.code if exc.rcvd else 'no close frame'})"
+            except BookIntegrityError as exc:
+                reason = f"book integrity: {exc}"
             except (OSError, TimeoutError, WebSocketException) as exc:
                 reason = f"{type(exc).__name__}: {exc}"
             except Exception as exc:

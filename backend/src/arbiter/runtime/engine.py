@@ -67,6 +67,7 @@ class TradingEngine:
         self._decisions: dict[str, RiskDecision] = {}
         self._tasks: set[asyncio.Task[None]] = set()
         self._runners: list[asyncio.Task[None]] = []
+        self._decision_queue: asyncio.Queue[tuple[str, RiskDecision]] = asyncio.Queue(maxsize=50_000)
         self.stats: dict[str, int] = {
             "evaluations": 0,
             "strategy_errors": 0,
@@ -87,6 +88,7 @@ class TradingEngine:
             asyncio.create_task(self._loop(funding, self.on_funding), name="engine.funding"),
             asyncio.create_task(self._loop(instruments, self.on_instruments), name="engine.instruments"),
             asyncio.create_task(self._timer(), name="engine.timer"),
+            asyncio.create_task(self._decision_writer(), name="engine.decisions"),
         ]
 
     async def stop(self) -> None:
@@ -173,7 +175,10 @@ class TradingEngine:
         if len(self._decisions) > 20_000:
             self._decisions.pop(next(iter(self._decisions)))
         if self.decision_sink is not None:
-            self._spawn(self.decision_sink(opp.id, decision))
+            try:
+                self._decision_queue.put_nowait((opp.id, decision))
+            except asyncio.QueueFull:
+                log.warning("decision_queue_full", correlation_id=opp.id)
         if not decision.approved:
             self.stats["risk_rejected"] += 1
             self.tracker.set_status(opp.id, OpportunityStatus.REJECTED, "; ".join(decision.reasons) or "risk")
@@ -206,13 +211,36 @@ class TradingEngine:
                 except Exception:
                     log.exception("execution_observer_failed")
 
+    async def _decision_writer(self) -> None:
+        """Persist risk decisions one at a time so they never contend for the database."""
+        while True:
+            opp_id, decision = await self._decision_queue.get()
+            if self.decision_sink is None:
+                continue
+            for attempt in range(3):
+                try:
+                    await self.decision_sink(opp_id, decision)
+                    break
+                except asyncio.CancelledError:
+                    raise
+                except Exception as exc:
+                    if attempt == 2:
+                        log.warning("decision_persist_failed", correlation_id=opp_id, error=str(exc))
+                    else:
+                        await asyncio.sleep(0.2 * (attempt + 1))
+
     def decision_for(self, opportunity_id: str) -> RiskDecision | None:
         return self._decisions.get(opportunity_id)
 
     def _spawn(self, coro: Awaitable[None]) -> None:
         task = asyncio.ensure_future(coro)
         self._tasks.add(task)
-        task.add_done_callback(self._tasks.discard)
+        task.add_done_callback(self._task_done)
+
+    def _task_done(self, task: asyncio.Future[None]) -> None:
+        self._tasks.discard(task)
+        if not task.cancelled() and task.exception() is not None:
+            log.error("engine_task_failed", error=repr(task.exception()))
 
 
 def _not_executed(
