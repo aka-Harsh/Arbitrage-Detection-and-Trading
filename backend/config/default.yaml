@@ -16,6 +16,7 @@ venues:
     latency: { base_ms: 120, jitter_ms: 40 }
   kraken:
     quotes: [USD, USDT, EUR]
+    freshness_ms: 6000   # quieter books update in bursts
     fees: { maker: "0.0025", taker: "0.004" }
     latency: { base_ms: 180, jitter_ms: 60 }
   coinbase:
@@ -86,7 +87,7 @@ venues:
     kinds: [outcome]
     quotes: [MANA]
     max_symbols: 200
-    freshness_ms: 60000
+    freshness_ms: 180000   # each market is polled one by one
     poll_interval_s: 30
     fees: { maker: "0", taker: "0" }
 
