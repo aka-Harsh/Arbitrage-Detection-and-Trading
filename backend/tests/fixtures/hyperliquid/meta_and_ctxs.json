@@ -1,0 +1,90 @@
+[
+ {
+  "universe": [
+   {
+    "szDecimals": 5,
+    "name": "BTC",
+    "maxLeverage": 40,
+    "marginTableId": 56
+   },
+   {
+    "szDecimals": 4,
+    "name": "ETH",
+    "maxLeverage": 25,
+    "marginTableId": 55
+   },
+   {
+    "szDecimals": 1,
+    "name": "MATIC",
+    "maxLeverage": 20,
+    "marginTableId": 20,
+    "isDelisted": true
+   },
+   {
+    "szDecimals": 0,
+    "name": "kPEPE",
+    "maxLeverage": 10,
+    "marginTableId": 52
+   }
+  ]
+ },
+ [
+  {
+   "funding": "0.0000125",
+   "openInterest": "34955.446",
+   "prevDayPx": "60556.0",
+   "dayNtlVlm": "4246398550.6272301674",
+   "premium": "-0.00043249",
+   "oraclePx": "60117.0",
+   "markPx": "60090.0",
+   "midPx": "60090.5",
+   "impactPxs": [
+    "60090.0",
+    "60091.0"
+   ],
+   "dayBaseVlm": "70128.8648799999"
+  },
+  {
+   "funding": "-0.0000016615",
+   "openInterest": "615883.7954000002",
+   "prevDayPx": "1698.0",
+   "dayNtlVlm": "743111140.5402497053",
+   "premium": "-0.0004841573",
+   "oraclePx": "1673.01",
+   "markPx": "1672.2",
+   "midPx": "1672.15",
+   "impactPxs": [
+    "1672.1",
+    "1672.2"
+   ],
+   "dayBaseVlm": "439180.031"
+  },
+  {
+   "funding": "0.0",
+   "openInterest": "0.0",
+   "prevDayPx": "0.37621",
+   "dayNtlVlm": "0.0",
+   "premium": null,
+   "oraclePx": "0.3754",
+   "markPx": "0.37621",
+   "midPx": null,
+   "impactPxs": null,
+   "dayBaseVlm": "0.0"
+  },
+  {
+   "funding": "-0.0000383047",
+   "openInterest": "4297684988.0",
+   "prevDayPx": "0.00377",
+   "dayNtlVlm": "10448626.0122810025",
+   "premium": "-0.0008713331",
+   "oraclePx": "0.003443",
+   "markPx": "0.00344",
+   "midPx": "0.003439",
+   "impactPxs": [
+    "0.003438",
+    "0.00344"
+   ],
+   "dayBaseVlm": "2918825177.0"
+  }
+ ]
+]
