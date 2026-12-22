@@ -1,0 +1,202 @@
+# Default configuration. Override locally in config/local.yaml (git-ignored).
+# Secrets never go here: venues read API keys from environment variables named
+# by api_key_env / api_secret_env, normally set in backend/.env.
+#
+# Fee figures are typical entry-tier public rates and change often. Check each
+# venue's fee page before trusting profit numbers.
+
+report_ccy: USD
+log_level: INFO
+log_json: false
+
+venues:
+  # --- Crypto spot -----------------------------------------------------------
+  binance:
+    fees: { maker: "0.001", taker: "0.001" }
+    latency: { base_ms: 120, jitter_ms: 40 }
+  kraken:
+    quotes: [USD, USDT, EUR]
+    fees: { maker: "0.0025", taker: "0.004" }
+    latency: { base_ms: 180, jitter_ms: 60 }
+  coinbase:
+    quotes: [USD, USDC, USDT]
+    fees: { maker: "0.004", taker: "0.006" }
+    latency: { base_ms: 150, jitter_ms: 50 }
+  okx:
+    fees: { maker: "0.0008", taker: "0.001" }
+  bybit:
+    fees: { maker: "0.001", taker: "0.001" }
+  bitstamp:
+    quotes: [USD, USDT, EUR]
+    fees: { maker: "0.003", taker: "0.004" }
+  gemini:
+    quotes: [USD]
+    fees: { maker: "0.002", taker: "0.004" }
+  kucoin:
+    fees: { maker: "0.001", taker: "0.001" }
+  bitfinex:
+    quotes: [USD, USDT]
+    fees: { maker: "0.001", taker: "0.002" }
+  gateio:
+    fees: { maker: "0.002", taker: "0.002" }
+  mexc:
+    fees: { maker: "0", taker: "0.0005" }
+  cryptocom:
+    fees: { maker: "0.0025", taker: "0.005" }
+  bitget:
+    fees: { maker: "0.001", taker: "0.001" }
+
+  # --- Crypto derivatives (funding and basis) --------------------------------
+  binance_usdm:
+    kinds: [perpetual]
+    fees: { maker: "0.0002", taker: "0.0005" }
+  bybit_linear:
+    kinds: [perpetual]
+    fees: { maker: "0.0002", taker: "0.00055" }
+  okx_swap:
+    kinds: [perpetual]
+    fees: { maker: "0.0002", taker: "0.0005" }
+  deribit:
+    kinds: [perpetual, future]
+    quotes: [USD, USDC]
+    fees: { maker: "0", taker: "0.0005" }
+  hyperliquid:
+    kinds: [perpetual]
+    quotes: [USD, USDC]
+    fees: { maker: "0.00015", taker: "0.00045" }
+
+  # --- Prediction markets ----------------------------------------------------
+  polymarket:
+    kinds: [outcome]
+    quotes: [USDC]
+    max_symbols: 200
+    freshness_ms: 15000
+    fees: { maker: "0", taker: "0" }
+  kalshi:
+    kinds: [outcome]
+    quotes: [USD]
+    max_symbols: 200
+    freshness_ms: 15000
+    poll_interval_s: 10
+    fees: { maker: "0", taker: "0.07" }   # used in Kalshi's 0.07 * C * P * (1 - P) formula
+    options: { fee_formula: kalshi }
+  manifold:
+    kinds: [outcome]
+    quotes: [MANA]
+    max_symbols: 200
+    freshness_ms: 60000
+    poll_interval_s: 30
+    fees: { maker: "0", taker: "0" }
+
+  # --- Sports betting (needs keys) ---------------------------------------------
+  theoddsapi:
+    enabled: false
+    kinds: [outcome]
+    quotes: [USD]
+    freshness_ms: 120000
+    poll_interval_s: 300
+    api_key_env: THE_ODDS_API_KEY
+    fees: { maker: "0", taker: "0" }
+    options: { regions: "uk,eu", markets: "h2h", sports: ["soccer_epl", "basketball_nba", "tennis_atp"] }
+  betfair:
+    enabled: false
+    kinds: [outcome]
+    quotes: [GBP]
+    api_key_env: BETFAIR_APP_KEY
+    fees: { maker: "0", taker: "0", settlement: "0.05" }
+
+  # --- Stocks (needs keys) ---------------------------------------------------
+  alpaca:
+    enabled: false
+    kinds: [equity]
+    quotes: [USD]
+    symbols: [SPY, QQQ, AAPL, MSFT, NVDA, TSLA, AMZN, GOOGL, META, AMD]
+    api_key_env: ALPACA_API_KEY
+    api_secret_env: ALPACA_API_SECRET
+    fees: { maker: "0", taker: "0" }
+  finnhub:
+    enabled: false
+    kinds: [equity]
+    quotes: [USD]
+    symbols: [SPY, QQQ, AAPL, MSFT, NVDA, TSLA, AMZN, GOOGL, META, AMD]
+    api_key_env: FINNHUB_API_KEY
+    fees: { maker: "0", taker: "0" }
+
+  # --- FX and reference rates -------------------------------------------------
+  oanda:
+    enabled: false
+    kinds: [fx_pair]
+    quotes: [USD, EUR, GBP, JPY, CHF]
+    api_key_env: OANDA_API_TOKEN
+    options: { account_env: OANDA_ACCOUNT_ID, practice: true }
+    fees: { maker: "0", taker: "0" }
+  frankfurter:
+    kinds: [fx_pair]
+    quotes: [USD, EUR, GBP, JPY, CHF, INR]
+    freshness_ms: 172800000   # daily reference rates
+    poll_interval_s: 3600
+
+  # --- Synthetic venues for demos and tests ---------------------------------
+  sim_alpha:
+    enabled: false
+    symbols: [BTCUSDT, ETHUSDT]
+  sim_beta:
+    enabled: false
+    symbols: [BTCUSDT, ETHUSDT]
+
+strategies:
+  cross_venue:
+    min_net_profit: "0.50"
+    min_net_bps: "5"
+    max_notional: "1000"
+    cooldown_s: 5
+  triangular:
+    min_net_profit: "0.25"
+    min_net_bps: "3"
+    max_notional: "1000"
+    params: { max_cycle_len: 3 }
+  funding:
+    min_net_profit: "1.00"
+    min_net_bps: "2"
+    max_notional: "2000"
+    params: { min_annualised_pct: "10", hold_hours: 24 }
+  complete_set:
+    min_net_profit: "0.50"
+    min_net_bps: "50"
+    max_notional: "500"
+    max_anomaly_bps: "3000"
+    params: { min_match_confidence: 0.9 }
+
+risk:
+  max_notional_per_trade: "1000"
+  max_exposure_per_venue: "5000"
+  max_exposure_per_asset: "10000"
+  max_open_positions: 20
+  daily_loss_limit: "250"
+  max_drawdown: "1000"
+
+execution:
+  leg_risk_policy: unwind
+  slippage_tolerance_bps: "10"
+  random_reject_probability: 0.01
+  seed: 42
+  default_balances:
+    USD: "10000"
+    USDT: "10000"
+    USDC: "10000"
+    EUR: "5000"
+    BTC: "0.1"
+    ETH: "2"
+    SOL: "40"
+    XRP: "4000"
+
+storage:
+  data_dir: data
+  database_url: "sqlite+aiosqlite:///data/arbiter.db"
+  record_raw: false
+  record_events: true
+  retention_days: 14
+
+api:
+  host: 127.0.0.1
+  port: 8000
