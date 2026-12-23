@@ -19,7 +19,7 @@ Workers each own one task card and one branch.
 | T11 | Risk engine | OpenAI Codex | In progress |
 | T12 | Dashboard frontend | Google Antigravity | In progress |
 | T13 | API server | Claude Sonnet | In progress |
-| T14 | CI, pre-commit, Makefile | GitHub Copilot | In progress |
+| T14 | CI, pre-commit, Makefile | GitHub Copilot | Merged |
 | T15 | Manifold and Frankfurter connectors | OpenCode | In progress |
 | T16 | Metrics, Docker Compose, Grafana | Claude Haiku | Queued |
 | T17 | Architecture docs and ADRs | Claude Haiku | Queued |
