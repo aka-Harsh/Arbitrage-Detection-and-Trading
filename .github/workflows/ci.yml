@@ -44,7 +44,6 @@ jobs:
           path: backend/coverage.xml
   frontend:
     name: Frontend
-    if: ${{ hashFiles('frontend/package.json') != '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
