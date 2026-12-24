@@ -1,0 +1,46 @@
+[
+  {
+    "id": "abc123",
+    "question": "Will it rain in London tomorrow?",
+    "outcomeType": "BINARY",
+    "mechanism": "cpmm-1",
+    "probability": 0.62,
+    "closeTime": 1767225600000,
+    "isResolved": false,
+    "volume24Hours": 5120.5,
+    "token": "MANA"
+  },
+  {
+    "id": "def456",
+    "question": "Will BTC close above 100k in 2026?",
+    "outcomeType": "BINARY",
+    "mechanism": "cpmm-1",
+    "probability": 0.35,
+    "closeTime": 1798761600000,
+    "isResolved": false,
+    "volume24Hours": 3410.0,
+    "token": "MANA"
+  },
+  {
+    "id": "multi789",
+    "question": "Who wins the election?",
+    "outcomeType": "MULTIPLE_CHOICE",
+    "mechanism": "cpmm-multi-1",
+    "probability": 0.4,
+    "closeTime": 1798761600000,
+    "isResolved": false,
+    "volume24Hours": 2000.0,
+    "token": "MANA"
+  },
+  {
+    "id": "resolved000",
+    "question": "Will the sun rise today?",
+    "outcomeType": "BINARY",
+    "mechanism": "cpmm-1",
+    "probability": 0.99,
+    "closeTime": 1700000000000,
+    "isResolved": true,
+    "volume24Hours": 100.0,
+    "token": "MANA"
+  }
+]
