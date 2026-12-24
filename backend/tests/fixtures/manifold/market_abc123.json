@@ -1,0 +1,11 @@
+{
+  "id": "abc123",
+  "question": "Will it rain in London tomorrow?",
+  "outcomeType": "BINARY",
+  "mechanism": "cpmm-1",
+  "probability": 0.62,
+  "closeTime": 1767225600000,
+  "isResolved": false,
+  "volume24Hours": 5120.5,
+  "token": "MANA"
+}

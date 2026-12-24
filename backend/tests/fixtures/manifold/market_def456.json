@@ -1,0 +1,11 @@
+{
+  "id": "def456",
+  "question": "Will BTC close above 100k in 2026?",
+  "outcomeType": "BINARY",
+  "mechanism": "cpmm-1",
+  "probability": 0.35,
+  "closeTime": 1798761600000,
+  "isResolved": false,
+  "volume24Hours": 3410.0,
+  "token": "MANA"
+}
