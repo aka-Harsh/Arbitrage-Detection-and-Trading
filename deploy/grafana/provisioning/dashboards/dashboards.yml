@@ -1,0 +1,13 @@
+# Loads dashboard JSON files from the directory mounted at /var/lib/grafana/dashboards.
+apiVersion: 1
+
+providers:
+  - name: arbiter
+    orgId: 1
+    folder: Arbiter
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards
