@@ -1,0 +1,66 @@
+# Local observability and storage stack for Arbiter.
+#
+# The Arbiter process itself runs on the host (it is not containerised here).
+# Prometheus scrapes its /metrics endpoint on host port 8000 through
+# host.docker.internal. Grafana and Prometheus are bound to 127.0.0.1 only.
+#
+# Usage (from the repository root):
+#   docker compose -f deploy/docker-compose.yml up -d prometheus grafana
+#   docker compose -f deploy/docker-compose.yml --profile db up -d timescaledb
+
+name: arbiter
+
+services:
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: "Viewer"
+      GF_AUTH_DISABLE_LOGIN_FORM: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    profiles: ["db"]
+    environment:
+      POSTGRES_DB: arbiter
+      POSTGRES_USER: arbiter
+      # Local development default only. Override with ARBITER_DB_PASSWORD in
+      # your shell or an untracked .env file; never commit a real password.
+      POSTGRES_PASSWORD: ${ARBITER_DB_PASSWORD:-arbiter-dev-only}
+    volumes:
+      - timescale-data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    restart: unless-stopped
+
+volumes:
+  prometheus-data:
+  grafana-data:
+  timescale-data:
