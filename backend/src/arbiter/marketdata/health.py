@@ -161,8 +161,12 @@ class HealthMonitor:
         if book.exchange_ts_ns is not None:
             venue.latencies.append(max(0, book.recv_ts_ns - book.exchange_ts_ns) / NS_PER_MS)
         if book.seq is not None:
+            # Venue sequence numbers are rarely contiguous and the bus conflates
+            # book updates, so a jump is normal. Connectors own gap detection and
+            # report it as a DEGRADED state. Only a sequence going backwards
+            # (a resync from a fresh snapshot) is counted here.
             last = venue.last_seq.get(book.symbol)
-            if last is not None and book.seq > last + 1:
+            if last is not None and book.seq < last:
                 venue.penalties.append((book.recv_ts_ns, PENALTY_GAP))
             venue.last_seq[book.symbol] = book.seq
         if venue.state is VenueState.STALE:

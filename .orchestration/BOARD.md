@@ -21,8 +21,8 @@ Workers each own one task card and one branch.
 | T13 | API server | Claude Sonnet | In progress |
 | T14 | CI, pre-commit, Makefile | GitHub Copilot | Merged |
 | T15 | Manifold and Frankfurter connectors | OpenCode | Merged |
-| T16 | Metrics, Docker Compose, Grafana | Claude Haiku | Queued |
-| T17 | Architecture docs and ADRs | Claude Haiku | Queued |
+| T16 | Metrics, Docker Compose, Grafana | Claude Haiku | Merged |
+| T17 | Architecture docs and ADRs | Claude Haiku | In progress |
 | T18 | Runtime wiring, integration, live run | Orchestrator | Queued |
 
 ## Workflow

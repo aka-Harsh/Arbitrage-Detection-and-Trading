@@ -75,7 +75,9 @@ def test_quality_penalties_gaps_and_resyncs() -> None:
     mon.on_book(_book(T0, seq=1))
     mon.on_book(_book(T0, seq=2))
     assert mon.quality("alpha") == 1.0
-    mon.on_book(_book(T0, seq=5))  # gap
+    mon.on_book(_book(T0, seq=5))  # forward jump: normal with conflation, no penalty
+    assert mon.quality("alpha") == 1.0
+    mon.on_book(_book(T0, seq=3))  # backwards: the connector resynced
     assert mon.quality("alpha") == 0.98
     mon.on_venue_status(_status(VenueState.SYNCING))
     mon.on_venue_status(_status(VenueState.HEALTHY))
