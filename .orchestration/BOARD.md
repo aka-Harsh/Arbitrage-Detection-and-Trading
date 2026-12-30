@@ -12,17 +12,17 @@ Workers each own one task card and one branch.
 | T04 | Deribit, Hyperliquid, Polymarket, Kalshi connectors | Claude Sonnet | In progress |
 | T05 | The Odds API, Betfair, Alpaca, Finnhub, OANDA connectors | Claude Sonnet | In progress |
 | T06 | Paper execution, double-entry ledger, portfolio | Claude Opus | In progress |
-| T07 | Book store, instruments, venue health, FX, fee model | Claude Sonnet | In progress |
+| T07 | Book store, instruments, venue health, FX, fee model | Claude Sonnet | Merged |
 | T08 | Strategies and opportunity tracker | Claude Sonnet | In progress |
-| T09 | Event matching, mapping store, simulated venues | Claude Sonnet | In progress |
+| T09 | Event matching, mapping store, simulated venues | Claude Sonnet | Merged |
 | T10 | Recorder, database, replay engine | Claude Sonnet | In progress |
-| T11 | Risk engine | OpenAI Codex | In progress |
-| T12 | Dashboard frontend | Google Antigravity | In progress |
-| T13 | API server | Claude Sonnet | In progress |
+| T11 | Risk engine | OpenAI Codex | Merged |
+| T12 | Dashboard frontend | Google Antigravity | Merged |
+| T13 | API server | Claude Sonnet | Merged |
 | T14 | CI, pre-commit, Makefile | GitHub Copilot | Merged |
 | T15 | Manifold and Frankfurter connectors | OpenCode | Merged |
 | T16 | Metrics, Docker Compose, Grafana | Claude Haiku | Merged |
-| T17 | Architecture docs and ADRs | Claude Haiku | In progress |
+| T17 | Architecture docs and ADRs | Claude Haiku | Merged |
 | T18 | Runtime wiring, integration, live run | Orchestrator | Queued |
 
 ## Workflow
