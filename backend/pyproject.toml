@@ -20,7 +20,7 @@ dependencies = [
     "prometheus-client>=0.20",
     "fastapi>=0.110",
     "uvicorn[standard]>=0.29",
-    "sqlalchemy>=2.0",
+    "sqlalchemy[asyncio]>=2.0",
     "aiosqlite>=0.20",
     "rapidfuzz>=3.6",
     "typer>=0.12",
@@ -29,6 +29,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+postgres = ["asyncpg>=0.29"]
 dev = [
     "pytest>=8.2",
     "pytest-asyncio>=0.23",
