@@ -1,0 +1,12 @@
+{
+  "faultcode": "Client",
+  "faultstring": "ANGX-0003",
+  "detail": {
+    "APINGException": {
+      "requestUUID": "ie1-ang05-prd",
+      "errorCode": "INVALID_SESSION_INFORMATION",
+      "errorDetails": ""
+    },
+    "exceptionname": "APINGException"
+  }
+}

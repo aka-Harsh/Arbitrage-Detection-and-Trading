@@ -1,0 +1,9 @@
+{
+  "id": "x",
+  "class": "crypto",
+  "exchange": "CRYPTO",
+  "symbol": "BTC/USD",
+  "name": "Bitcoin",
+  "status": "active",
+  "tradable": true
+}
