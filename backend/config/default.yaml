@@ -93,7 +93,7 @@ venues:
     enabled: false
     kinds: [outcome]
     quotes: [USD]
-    freshness_ms: 120000
+    freshness_ms: 400000   # polled every 300 s on the free tier
     poll_interval_s: 300
     api_key_env: THE_ODDS_API_KEY
     fees: { maker: "0", taker: "0" }
@@ -101,6 +101,7 @@ venues:
   betfair:
     enabled: false
     kinds: [outcome]
+    max_symbols: 90
     quotes: [GBP]
     api_key_env: BETFAIR_APP_KEY
     fees: { maker: "0", taker: "0", settlement: "0.05" }
