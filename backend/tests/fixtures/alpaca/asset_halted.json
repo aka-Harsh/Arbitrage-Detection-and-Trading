@@ -1,0 +1,10 @@
+{
+  "id": "11111111-8b9b-48a9-ba46-b9d54906e415",
+  "class": "us_equity",
+  "exchange": "NYSE",
+  "symbol": "HALT",
+  "name": "Halted Corp",
+  "status": "inactive",
+  "tradable": false,
+  "fractionable": false
+}

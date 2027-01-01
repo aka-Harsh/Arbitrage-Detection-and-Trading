@@ -1,0 +1,67 @@
+[
+  {
+    "marketId": "1.230001001",
+    "marketName": "Match Odds",
+    "marketStartTime": "2030-09-10T14:00:00.000Z",
+    "totalMatched": 1250034.55,
+    "runners": [
+      {
+        "selectionId": 47972,
+        "runnerName": "Arsenal",
+        "handicap": 0.0,
+        "sortPriority": 1
+      },
+      {
+        "selectionId": 55190,
+        "runnerName": "Chelsea",
+        "handicap": 0.0,
+        "sortPriority": 2
+      },
+      {
+        "selectionId": 58805,
+        "runnerName": "The Draw",
+        "handicap": 0.0,
+        "sortPriority": 3
+      }
+    ],
+    "event": {
+      "id": "33000001",
+      "name": "Arsenal v Chelsea",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2030-09-10T14:00:00.000Z"
+    }
+  },
+  {
+    "marketId": "1.230001002",
+    "marketName": "Match Odds",
+    "marketStartTime": "2030-09-09T19:45:00.000Z",
+    "runners": [
+      {
+        "selectionId": 1001,
+        "runnerName": "Tottenham",
+        "handicap": 0.0,
+        "sortPriority": 1
+      },
+      {
+        "selectionId": 1002,
+        "runnerName": "Everton",
+        "handicap": 0.0,
+        "sortPriority": 2
+      },
+      {
+        "selectionId": 58805,
+        "runnerName": "The Draw",
+        "handicap": 0.0,
+        "sortPriority": 3
+      }
+    ],
+    "event": {
+      "id": "33000002",
+      "name": "Tottenham v Everton",
+      "countryCode": "GB",
+      "timezone": "GMT",
+      "openDate": "2030-09-09T19:45:00.000Z"
+    }
+  }
+]

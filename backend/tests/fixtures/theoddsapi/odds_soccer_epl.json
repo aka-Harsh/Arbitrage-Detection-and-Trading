@@ -1,0 +1,104 @@
+[
+  {
+    "id": "bda33adca828c09dc3cac3a856aef176",
+    "sport_key": "soccer_epl",
+    "sport_title": "EPL",
+    "commence_time": "2030-09-10T00:20:00Z",
+    "home_team": "Arsenal",
+    "away_team": "Chelsea",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "title": "Pinnacle",
+        "last_update": "2030-09-09T10:46:09Z",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2030-09-09T10:46:09Z",
+            "outcomes": [
+              {
+                "name": "Arsenal",
+                "price": 2.5
+              },
+              {
+                "name": "Chelsea",
+                "price": 3.2
+              },
+              {
+                "name": "Draw",
+                "price": 3.6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "unibet_eu",
+        "title": "Unibet",
+        "last_update": "2030-09-09T10:45:00Z",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2030-09-09T10:45:00Z",
+            "outcomes": [
+              {
+                "name": "Arsenal",
+                "price": 2.4
+              },
+              {
+                "name": "Chelsea",
+                "price": 1.0
+              },
+              {
+                "name": "Draw",
+                "price": 3.75
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2030-09-09T10:45:00Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "price": 1.9,
+                "point": 2.5
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "00000000000000000000000000000001",
+    "sport_key": "soccer_epl",
+    "sport_title": "EPL",
+    "commence_time": "2020-01-01T00:00:00Z",
+    "home_team": "Everton",
+    "away_team": "Fulham",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "title": "Pinnacle",
+        "last_update": "2019-12-31T10:00:00Z",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2019-12-31T10:00:00Z",
+            "outcomes": [
+              {
+                "name": "Everton",
+                "price": 2.0
+              },
+              {
+                "name": "Fulham",
+                "price": 2.0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,139 @@
+[
+  {
+    "marketId": "1.230001001",
+    "isMarketDataDelayed": false,
+    "status": "OPEN",
+    "betDelay": 0,
+    "bspReconciled": false,
+    "complete": true,
+    "inplay": false,
+    "numberOfWinners": 1,
+    "numberOfRunners": 3,
+    "numberOfActiveRunners": 3,
+    "lastMatchTime": "2030-09-09T12:00:00.000Z",
+    "totalMatched": 1250034.55,
+    "totalAvailable": 5000000.0,
+    "crossMatching": true,
+    "runnersVoidable": false,
+    "version": 4561234567,
+    "runners": [
+      {
+        "selectionId": 47972,
+        "handicap": 0.0,
+        "status": "ACTIVE",
+        "ex": {
+          "availableToBack": [
+            {
+              "price": 2.5,
+              "size": 100.0
+            },
+            {
+              "price": 2.48,
+              "size": 50.0
+            }
+          ],
+          "availableToLay": [
+            {
+              "price": 2.52,
+              "size": 40.0
+            },
+            {
+              "price": 2.54,
+              "size": 80.0
+            }
+          ],
+          "tradedVolume": []
+        }
+      },
+      {
+        "selectionId": 55190,
+        "handicap": 0.0,
+        "status": "ACTIVE",
+        "ex": {
+          "availableToBack": [
+            {
+              "price": 3.0,
+              "size": 20.0
+            }
+          ],
+          "availableToLay": [
+            {
+              "price": 3.05,
+              "size": 10.0
+            }
+          ],
+          "tradedVolume": []
+        }
+      },
+      {
+        "selectionId": 58805,
+        "handicap": 0.0,
+        "status": "ACTIVE",
+        "ex": {
+          "availableToBack": [
+            {
+              "price": 3.55,
+              "size": 30.0
+            }
+          ],
+          "availableToLay": [],
+          "tradedVolume": []
+        }
+      }
+    ]
+  },
+  {
+    "marketId": "1.230001002",
+    "isMarketDataDelayed": false,
+    "status": "SUSPENDED",
+    "betDelay": 0,
+    "complete": true,
+    "inplay": false,
+    "numberOfWinners": 1,
+    "numberOfRunners": 3,
+    "numberOfActiveRunners": 3,
+    "version": 4561234999,
+    "runners": [
+      {
+        "selectionId": 1001,
+        "handicap": 0.0,
+        "status": "ACTIVE",
+        "ex": {
+          "availableToBack": [
+            {
+              "price": 2.0,
+              "size": 10.0
+            }
+          ],
+          "availableToLay": [
+            {
+              "price": 2.02,
+              "size": 10.0
+            }
+          ],
+          "tradedVolume": []
+        }
+      },
+      {
+        "selectionId": 1002,
+        "handicap": 0.0,
+        "status": "ACTIVE",
+        "ex": {
+          "availableToBack": [],
+          "availableToLay": [],
+          "tradedVolume": []
+        }
+      },
+      {
+        "selectionId": 58805,
+        "handicap": 0.0,
+        "status": "ACTIVE",
+        "ex": {
+          "availableToBack": [],
+          "availableToLay": [],
+          "tradedVolume": []
+        }
+      }
+    ]
+  }
+]
