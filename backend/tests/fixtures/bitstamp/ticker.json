@@ -1,0 +1,36 @@
+[
+ {
+  "timestamp": "1796188685",
+  "open": "59642.99",
+  "high": "61428.20",
+  "low": "59422.76",
+  "last": "60003.64",
+  "volume": "1227.17447363",
+  "vwap": "60532.93",
+  "bid": "60017.77",
+  "ask": "60017.78",
+  "side": "0",
+  "open_24": "60514.03",
+  "percent_change_24": "-0.84",
+  "market_type": "SPOT",
+  "pair": "BTC/USD",
+  "market": "BTC/USD"
+ },
+ {
+  "timestamp": "1796188685",
+  "open": "1531.75",
+  "high": "1580.00",
+  "low": "1520.00",
+  "last": "1538.71",
+  "volume": "1496.220972",
+  "vwap": "1556.18",
+  "bid": "1537.81",
+  "ask": "1538.00",
+  "side": "0",
+  "open_24": "1560.42",
+  "percent_change_24": "-1.39",
+  "market_type": "SPOT",
+  "pair": "ETH/EUR",
+  "market": "ETH/EUR"
+ }
+]
