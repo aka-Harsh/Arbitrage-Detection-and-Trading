@@ -1,0 +1,35 @@
+[
+ {
+  "name": "EUR/USD",
+  "url_symbol": "eurusd",
+  "base_decimals": 5,
+  "counter_decimals": 5,
+  "instant_order_counter_decimals": 5,
+  "minimum_order": "10.00000 USD",
+  "trading": "Enabled",
+  "instant_and_market_orders": "Enabled",
+  "description": "Euro / U.S. dollar"
+ },
+ {
+  "name": "BTC/USD",
+  "url_symbol": "btcusd",
+  "base_decimals": 8,
+  "counter_decimals": 2,
+  "instant_order_counter_decimals": 2,
+  "minimum_order": "10.00 USD",
+  "trading": "Enabled",
+  "instant_and_market_orders": "Enabled",
+  "description": "Bitcoin / U.S. dollar"
+ },
+ {
+  "name": "ETH/EUR",
+  "url_symbol": "etheur",
+  "base_decimals": 6,
+  "counter_decimals": 2,
+  "instant_order_counter_decimals": 2,
+  "minimum_order": "10.00 EUR",
+  "trading": "Enabled",
+  "instant_and_market_orders": "Enabled",
+  "description": "Ethereum / Euro"
+ }
+]
